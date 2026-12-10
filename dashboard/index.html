@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-in">
+    <p class="kicker">Token launch radar · DefiLlama snapshot <span id="as-of">…</span></p>
+    <h1>Which protocols are worth the most<br>on the day they launch a token?</h1>
+    <p class="lede">Every protocol in the snapshot that records no token, priced as if it launched today:
+    TVL &times; the market-cap-to-TVL multiple its tokenised peers trade at, adjusted for momentum,
+    years run tokenless and chain reach. Ranked, explained, and paired with a farm plan for each one.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<section class="method" aria-label="How the model works">
+  <div class="method-in">
+    <h2>The model, in one line</h2>
+    <p><code>implied value = TVL &times; category multiple &times; momentum &times; maturity &times; breadth</code></p>
+    <ul>
+      <li><strong>Category multiple</strong> — the median market cap / TVL of the snapshot's own tokenised protocols in the same category (global median <span id="global-mult">…</span>&times;), winsorised at the 90th percentile so one micro-cap outlier cannot price a category, and shrunk toward the global median when a category has few tokenised peers. No name is priced by hand.</li>
+      <li><strong>Momentum</strong> — the week's TVL change, clamped: +40% adds 16%, &minus;40% takes 16%.</li>
+      <li><strong>Maturity</strong> — +5% for each year the protocol has run with no token, up to five years.</li>
+      <li><strong>Breadth</strong> — +1.5% for each extra chain beyond the first, up to seven.</li>
+    </ul>
+    <p class="fineprint">Exchanges, bridges and wrapped or staked products of tokens that already trade are set aside, with the reason
+    printed below the board. “Records no token” is what the snapshot says — a protocol may still have a token its record does not carry.
+    An implied value is this model's claim about a launch that may never happen, not a prediction.</p>
+  </div>
+</section>
+
+<main>
+  <section id="detail" class="detail" hidden></section>
+
+  <section class="board" id="board">
+    <div class="controls">
+      <label class="ctl grow">Search
+        <input id="q" type="search" placeholder="Protocol name or slug">
+      </label>
+      <label class="ctl">Category
+        <select id="cat"></select>
+      </label>
+      <label class="ctl">Chain
+        <select id="chain"></select>
+      </label>
+      <label class="ctl">Sort by
+        <select id="sort">
+          <option value="rank">Rank (implied value)</option>
+          <option value="tvl">TVL</option>
+          <option value="change">7d TVL change</option>
+          <option value="ratio">Implied value / TVL</option>
+          <option value="age">Years tokenless</option>
+        </select>
+      </label>
+      <label class="ctl check">
+        <input id="watch" type="checkbox"> Watchlist only ($50M+)
+      </label>
+      <p class="count" id="count"></p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+            <th class="num">TVL</th><th class="num">7d</th><th class="num">Implied value</th>
+            <th class="num">Impl / TVL</th><th>Confidence</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="hint">Select any row for the full valuation breakdown and its farm plan.</p>
+  </section>
+
+  <section class="aside" id="aside">
+    <h2>Set aside — and why</h2>
+    <p class="fineprint">The largest pre-token protocols the radar does not rank: each is a product whose value
+    belongs to a token that already trades, to a parent company, or to a protocol line as a whole.</p>
+    <div id="aside-rows"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Built from the sealed snapshot alone: no live prices, no hand-picked names. Farm plans are starting
+  points for your own research — costs are planning figures, and no plan here promises an airdrop exists.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
